@@ -1,0 +1,185 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background:#FFFFFF;
+  color: #0E0E0E;
+  font-family: "Manrope", sans-serif;
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+/* hero-section */
+.container{
+   background-color: #0E0E0E;
+  width: 100%;
+  height: 100vh;
+  padding:1rem 8rem;
+}
+
+.hero-sec{
+  display: flex;
+  width: 100%;
+  justify-content:space-between;
+  background-color: #0E0E0E;
+  color: #ffffff;
+  padding-top: 3rem;
+}
+
+.header-con{
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color:#0E0E0E;
+  color: #ffffff;
+  border-bottom: 1px solid rgb(54, 51, 51);
+}
+
+.logo{
+  font-size: 25px;
+  font-weight: bold; 
+}
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: lighter;
+  column-gap: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+
+.hero-text{
+  width:50%;
+  display: flex;
+  flex-direction: column;
+  justify-self:first baseline; 
+  align-self: center;
+  margin-right: 4rem;
+}
+
+.hero-text h4{
+  color:rgb(54, 51, 51);
+  margin-bottom: 1rem; 
+  font-family: Manrope;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+}
+
+.hero-text h1{
+  line-height: 64px;
+  margin-bottom: 1.5rem;
+  font-family: Manrope;
+  font-weight: 700;
+  font-size: 56px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-text p{
+  margin-bottom: 2rem;
+  font-family: Manrope;
+  font-weight: 200;
+  font-size: 18px;
+  line-height: 25px;
+}
+
+ .hero-text .btn{
+  background-color: #D87D4A;
+  width: 160px;
+  height: 48px; 
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+}
+.hero-img-box{
+  width:45%;
+}
+.hero-img{
+  width: 500px;
+}
+
+/* checklist section */
+.audio-frame{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.headphone-img{
+  width: 20%;
+  height: 20%;
+
+}
+
+.speaker-img{
+   width: 20%;
+   height: 20%;
+}
+
+.earphone-img{
+   width: 20%;
+   height: 20%;
+}
+
+/* speaker section */
+.speaker-section{
+  background-color: #D87D4A;
+  color: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-radius: 8px;
+  width: 100%;
+  height: 550px;
+}
+
+.speaker-img{
+  width: 410px;
+  height: 493px;
+}
+.speaker2-text{
+  width: 349px;
+  height: 303px;
+}
+
+.speaker2-text h2{
+font-family: Manrope;
+font-weight: 700;
+font-size: 56px;
+line-height: 58px;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 2rem;
+}
+
+.speaker2-text p{
+  width: 349;
+  height: 75;
+  font-family: Manrope;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 25px;
+  letter-spacing: 0px;  
+  margin-bottom: 2rem;
+}
+
+.speaker2-text .btn{
+  width: 160px;
+  height: 48px; 
+  border: none;
+  cursor: pointer;
+  background-color: #0E0E0E;
+  color: #FFFFFF;
+}
