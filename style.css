@@ -45,6 +45,17 @@ a {
   background-color: #0E0E0E;
   color: #ffffff;
   border-bottom: 1px solid rgb(54, 51, 51);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0 50px;
+  box-sizing: border-box;
+}
+
+/* Add padding to body to account for fixed header */
+body {
+  padding-top: 80px;
 }
 
 .logo {
@@ -90,6 +101,17 @@ a {
   font-size: 1.8rem;
   cursor: pointer;
   color: white;
+  z-index: 1001;
+}
+
+/* Cart icon - desktop */
+.header-con .img {
+  display: block;
+}
+
+/* Hide mobile cart on desktop */
+.mobile-cart {
+  display: none;
 }
 
 /* ===== Tablet & Mobile Responsiveness ===== */
@@ -98,30 +120,63 @@ a {
     padding: 15px 30px;
   }
 
-  /* Hide nav by default */
-  .navbar {
+  /* Hide cart icon on mobile (will be in hamburger menu) */
+  .header-con > .img {
+    display: none;
+  }
+
+  /* Hide nav wrapper by default */
+  .nav {
     display: none;
     position: absolute;
     top: 70px;
     left: 0;
     width: 100%;
-    background-color: #111;
+    background-color: #191919;
     text-align: center;
     padding: 20px 0;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
   }
 
-  .navbar ul {
+  .nav.active {
+    display: block;
+  }
+
+  .nav .navbar {
+    display: block;
+  }
+
+  .nav .navbar ul {
     flex-direction: column;
     gap: 20px;
+    padding: 15px 0;
+  }
+
+  /* Mobile cart icon inside menu */
+  .mobile-cart {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 0;
+    border-top: 1px solid #333;
+    margin-top: 15px;
+    cursor: pointer;
+  }
+
+  .mobile-cart img {
+    width: 25px;
+  }
+
+  .mobile-cart span {
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
   }
 
   /* Show menu toggle button */
   .menu-toggle {
-    display: block;
-  }
-
-  /* Show navbar when active */
-  .navbar.active {
     display: block;
   }
 }
@@ -1155,4 +1210,658 @@ align-items: center;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+/* ===== CART POPUP STYLES ===== */
+.cart-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.cart-overlay.active {
+  display: block;
+}
+
+.cart-popup {
+  display: none;
+  position: fixed;
+  top: 100px;
+  right: 50px;
+  width: 380px;
+  max-height: 500px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 30px;
+  z-index: 1000;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+}
+
+.cart-popup.active {
+  display: block;
+}
+
+.cart-popup h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.cart-popup .cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-popup .cart-item img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: #f1f1f1;
+  object-fit: contain;
+  padding: 5px;
+}
+
+.cart-popup .cart-item-info {
+  flex: 1;
+}
+
+.cart-popup .cart-item-info h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.cart-popup .cart-item-info p {
+  font-size: 14px;
+  color: #888;
+  font-weight: 700;
+}
+
+.cart-popup .cart-item-qty {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.cart-popup .cart-item-qty button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+  color: #888;
+}
+
+.cart-popup .cart-item-qty button:hover {
+  color: #D87D4A;
+}
+
+.cart-popup .cart-item-qty span {
+  width: 32px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.cart-popup .cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.cart-popup .cart-total span:first-child {
+  color: #888;
+  text-transform: uppercase;
+}
+
+.cart-popup .cart-total span:last-child {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.cart-popup .checkout-btn {
+  width: 100%;
+  padding: 15px;
+  background: #D87D4A;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 20px;
+  border-radius: 0;
+}
+
+.cart-popup .checkout-btn:hover {
+  background: #fbaf85;
+}
+
+.cart-popup .empty-cart {
+  text-align: center;
+  color: #888;
+  padding: 30px 0;
+}
+
+.cart-popup .remove-all {
+  color: #888;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cart-popup .remove-all:hover {
+  color: #D87D4A;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* Cart icon badge */
+.img {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #D87D4A;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Mobile cart badge in hamburger menu */
+.mobile-cart {
+  position: relative;
+}
+
+.mobile-cart .cart-badge {
+  position: relative;
+  top: 0;
+  right: 0;
+  margin-left: 5px;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Large Tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    padding: 1rem 4rem;
+  }
+
+  .linkhead {
+    padding: 1rem 4rem;
+  }
+
+  /* Headphone/Speaker/Earphone pages */
+  .hc {
+    padding: 1rem 4rem;
+  }
+
+  .spe {
+    height: 30vh;
+  }
+
+  .hero-text h1 {
+    font-size: 42px;
+    line-height: 50px;
+  }
+
+  .hero-img {
+    width: 350px;
+  }
+
+  .audio-frame {
+    width: 95%;
+  }
+
+  .speaker-section {
+    width: 95%;
+    height: auto;
+    padding: 50px 20px;
+    flex-direction: column;
+  }
+
+  .speaker2-img {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    height: auto;
+  }
+
+  .speaker2-img img {
+    width: 100%;
+  }
+
+  .speaker-table {
+    width: 95%;
+  }
+
+  .mouse {
+    width: 95%;
+  }
+
+  .man {
+    width: 95%;
+  }
+
+  .footer {
+    padding: 50px 50px;
+  }
+
+  .fea-box {
+    width: 95%;
+    flex-direction: column;
+  }
+
+  .fea-left, .fea-right {
+    width: 100%;
+  }
+
+  .flex-container {
+    flex-direction: column;
+  }
+
+  .first-flex, .second-flex {
+    width: 100%;
+  }
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem 2rem;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .linkhead {
+    padding: 1rem 2rem;
+  }
+
+  /* Headphone/Speaker/Earphone pages */
+  .hc {
+    padding: 1rem 2rem;
+  }
+
+  .spe {
+    height: 25vh;
+  }
+
+  .spe h2 {
+    font-size: 28px;
+  }
+
+  .hero-sec {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .hero-text {
+    width: 100%;
+    margin-right: 0;
+    align-items: center;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .hero-img-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .hero-img {
+    width: 300px;
+  }
+
+  .audio-frame {
+    grid-template-areas:
+      "h-box"
+      "s-box"
+      "e-box";
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 80px;
+    padding: 80px 0;
+  }
+
+  .h-box, .s-box, .e-box {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  .speaker-section {
+    width: 95%;
+    height: auto;
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  .speaker2-img {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: 200px;
+    height: auto;
+    margin-bottom: 30px;
+  }
+
+  .speaker2-text {
+    width: 100%;
+    height: auto;
+  }
+
+  .speaker2-text h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .speaker-table {
+    width: 95%;
+    flex-direction: column;
+    height: auto;
+    padding: 30px;
+  }
+
+  .table-text {
+    padding-left: 0;
+    text-align: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .table-img img {
+    width: 100%;
+    height: auto;
+  }
+
+  .mouse {
+    width: 95%;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .mouse-img {
+    width: 100%;
+  }
+
+  .mouse-txt {
+    width: 100%;
+    height: auto;
+    padding: 30px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .man {
+    width: 95%;
+    flex-direction: column-reverse;
+    height: auto;
+    text-align: center;
+  }
+
+  .man-text {
+    width: 100%;
+    align-items: center;
+  }
+
+  .man-text h2 {
+    width: 100%;
+  }
+
+  .man-img {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .man-img img {
+    width: 100%;
+    height: auto;
+  }
+
+  .footer {
+    padding: 50px 30px;
+    height: auto;
+  }
+
+  .first {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .first .logo, .footer-nav-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-nav-right .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .second {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .footer-txt {
+    width: 100%;
+  }
+
+  .footer-img {
+    justify-content: center;
+  }
+
+  .third {
+    text-align: center;
+  }
+
+  /* Product pages */
+  .head-txt, .head-txt2 {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .head-txt .headphone3-img,
+  .head-txt .headphone3-text,
+  .head-txt2 .headphone4-img,
+  .head-txt2 .headphone4-txt {
+    width: 100%;
+  }
+
+  .headphone3-text, .headphone4-txt {
+    text-align: center;
+    align-items: center !important;
+  }
+
+  .spe-txt, .spe-txt2 {
+    flex-direction: column;
+    height: auto;
+    gap: 30px;
+  }
+
+  .speaker3-img, .speaker3-text, .zx7-img {
+    width: 100%;
+  }
+
+  .speaker3-text {
+    text-align: center;
+    align-items: center !important;
+  }
+
+  .fea-box {
+    width: 95%;
+    flex-direction: column;
+    min-height: auto;
+    gap: 40px;
+  }
+
+  .fea-left, .fea-right {
+    width: 100%;
+  }
+
+  .flex-container {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .first-flex, .second-flex {
+    width: 100%;
+    height: auto;
+  }
+
+  .others {
+    height: auto;
+    padding: 30px;
+  }
+
+  .others .like {
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .cart-popup {
+    right: 20px;
+    left: 20px;
+    width: auto;
+  }
+}
+
+/* Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .linkhead {
+    padding: 1rem;
+  }
+
+  /* Headphone/Speaker/Earphone pages */
+  .hc {
+    padding: 0.5rem 1rem;
+  }
+
+  .spe {
+    height: 20vh;
+  }
+
+  .spe h2 {
+    font-size: 24px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .hero-text p {
+    font-size: 15px;
+  }
+
+  .hero-img {
+    width: 250px;
+  }
+
+  .h-box, .s-box, .e-box {
+    width: 100%;
+  }
+
+  .speaker2-text h2 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .table-text h2 {
+    font-size: 24px;
+  }
+
+  .mouse-txt h2 {
+    font-size: 24px;
+  }
+
+  .man-text h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .headphone3-text h2,
+  .headphone4-txt h2,
+  .speaker3-text h2 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .back {
+    margin-left: 1rem;
+    margin-top: 2rem;
+  }
+
+  .add-btn {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .add-opt {
+    width: 100% !important;
+  }
+
+  .others h2 {
+    font-size: 24px;
+  }
+
+  .others .like .mark .retain {
+    width: 100%;
+  }
+
+  .footer-nav-right .navbar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .cart-popup {
+    top: 80px;
+    right: 10px;
+    left: 10px;
+    padding: 20px;
+  }
 }

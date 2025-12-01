@@ -23,20 +23,26 @@
         &#9776; <!-- ☰ -->
       </div>
 
-      <div class="nav">
+      <div class="nav" id="nav">
         <nav class="navbar">
           <ul>
-            <li><a href="#" target="_blank">HOME</a></li>
-            <li><a href="headphone.html" target="_blank">HEADPHONE</a></li>
-            <li><a href="speaker.html" target="_blank">SPEAKERS</a></li>
-            <li><a href="earphone.html" target="_blank">EARPHONES</a></li>
+            <li><a href="#">HOME</a></li>
+            <li><a href="headphone.html">HEADPHONE</a></li>
+            <li><a href="speaker.html">SPEAKERS</a></li>
+            <li><a href="earphone.html">EARPHONES</a></li>
           </ul>
         </nav>
+        <!-- Mobile Cart (shown in hamburger menu) -->
+        <div class="mobile-cart" onclick="toggleCart()">
+          <img src="./images/Combined Shape.png" alt="cart">
+          <span>CART</span>
+          <span class="cart-badge" style="display: none;">0</span>
+        </div>
       </div>
 
-
       <div class="img">
-        <img src="./images/Combined Shape.png" alt="combined shape ">
+        <img src="./images/Combined Shape.png" alt="combined shape">
+        <span class="cart-badge" style="display: none;">0</span>
       </div>
     </header>
 
@@ -203,15 +209,24 @@
     </div>
   </footer>
 
+  <!-- Cart Overlay and Popup -->
+  <div class="cart-overlay"></div>
+  <div class="cart-popup">
+    <div class="cart-header">
+      <h3>CART (0)</h3>
+      <span class="remove-all">Remove all</span>
+    </div>
+    <div class="cart-items">
+      <p class="empty-cart">Your cart is empty</p>
+    </div>
+    <div class="cart-total">
+      <span>TOTAL</span>
+      <span>$0</span>
+    </div>
+    <button class="checkout-btn">CHECKOUT</button>
+  </div>
 
-  <script>
-  const menuToggle = document.getElementById('menu-toggle');
-  const navbar = document.getElementById('navbar');
-
-  menuToggle.addEventListener('click', () => {
-    navbar.classList.toggle('active');
-  });
-</script>
+  <script src="script.js"></script>
 
 </body>
 
