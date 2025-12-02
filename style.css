@@ -1873,3 +1873,294 @@ align-items: center;
     padding: 20px;
   }
 }
+
+/* Smooth fade-in for the whole page */
+body {
+  animation: fadeIn 1s ease-in;
+}
+
+/* Logo subtle hover effect */
+.logo h3, .logo h2 {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.logo:hover h3,
+.logo:hover h2 {
+  color: #ff6600;
+  transform: scale(1.05);
+}
+
+/* Navbar links hover underline slide */
+.navbar ul a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.navbar ul a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #ff6600;
+  transition: width 0.3s ease;
+}
+.navbar ul a:hover {
+  color: #ff6600;
+}
+.navbar ul a:hover::after {
+  width: 100%;
+}
+
+/* Buttons hover bounce */
+.btn a {
+  display: inline-block;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.btn a:hover {
+  transform: translateY(-3px) scale(1.05);
+  background-color: #ff6600;
+  color: #fff;
+}
+
+/* Hero image zoom-in on load */
+.hero-img {
+  animation: zoomIn 1.2s ease forwards;
+  transform: scale(0.9);
+}
+
+/* Product cards hover lift */
+.h-box, .s-box, .e-box,
+.speaker-section, .speaker-table, .mouse, .man {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.h-box:hover, .s-box:hover, .e-box:hover,
+.speaker-section:hover, .speaker-table:hover,
+.mouse:hover, .man:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Footer social icons pulse on hover */
+.footer-img div img {
+  transition: transform 0.3s ease;
+}
+.footer-img div:hover img {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* Cart popup slide-in */
+.cart-popup {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.cart-popup.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Page fade-in with upward motion */
+body {
+  animation: pageEnter 1.2s ease-out;
+}
+
+/* Section fade-in on scroll (staggered delays) */
+.head-txt, .audio-frame, .man {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+.head-txt { animation-delay: 0.3s; }
+.audio-frame { animation-delay: 0.6s; }
+.man { animation-delay: 0.9s; }
+
+/* Floating product images */
+.headphone3-img img,
+.earphone-img img,
+.speaker-img img,
+.headphone-img img {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Buttons glowing hover */
+.btn a {
+  display: inline-block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn a:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 102, 0, 0.8);
+}
+
+/* Product cards hover tilt */
+.h-box, .s-box, .e-box {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.h-box:hover, .s-box:hover, .e-box:hover {
+  transform: rotate(-2deg) translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Footer icons spin & glow */
+.footer-img div img {
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+.footer-img div:hover img {
+  transform: rotate(360deg) scale(1.2);
+  filter: drop-shadow(0 0 8px #ff6600);
+}
+
+/* Cart popup bounce-in */
+.cart-popup.active {
+  animation: bounceIn 0.6s ease;
+}
+
+/* Keyframes */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+
+/* Container fade-in */
+.flex-container {
+  animation: fadeIn 1.2s ease-out;
+}
+
+/* Flex items hover zoom + shadow */
+.flex-item1 img,
+.flex-item2 img,
+.second-flex img {
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+.flex-item1 img:hover,
+.flex-item2 img:hover,
+.second-flex img:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Floating effect for images */
+.flex-item1 img,
+.flex-item2 img,
+.second-flex img {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Overlay fade-in on hover */
+.overlay1, .overlay2, .overlay3 {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  /* background: rgba(255, 102, 0, 0.6); */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.flex-item1:hover .overlay1,
+.flex-item2:hover .overlay2,
+.second-flex:hover .overlay3 {
+  opacity: 1;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* Section fade-in */
+.others {
+  animation: fadeIn 1.2s ease-out;
+}
+
+/* Title slide-in */
+.others h2 {
+  opacity: 0;
+  animation: slideDown 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* Cards base style */
+.mark {
+  background: #fff;
+  border-radius: 8px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+}
+.mark:nth-child(1) { animation-delay: 0.4s; }
+.mark:nth-child(2) { animation-delay: 0.6s; }
+.mark:nth-child(3) { animation-delay: 0.8s; }
+
+/* Hover lift + tilt */
+.mark:hover {
+  transform: translateY(-10px) scale(1.05) rotate(-1deg);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Image hover zoom */
+.retain img {
+  transition: transform 0.6s ease;
+}
+.retain img:hover {
+  transform: scale(1.15);
+}
+
+/* Button glowing hover */
+.xx .btn a {
+  display: inline-block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.xx .btn a:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 0 15px rgba(255, 102, 0, 0.7);
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
