@@ -1708,6 +1708,9 @@ align-items: center;
     width: 100%;
   }
 
+  .headphone3-text{
+    margin-top: 25px;
+  }
   .headphone3-text, .headphone4-txt {
     text-align: center;
     align-items: center !important;
@@ -1742,6 +1745,7 @@ align-items: center;
   .flex-container {
     flex-direction: column;
     width: 95%;
+    margin-top: 20px;
   }
 
   .first-flex, .second-flex {
@@ -1856,6 +1860,10 @@ align-items: center;
   .footer-nav-right .navbar {
     flex-direction: column;
     gap: 15px;
+  }
+
+  .footer-img{
+    margin-top: 25px;
   }
 
   .cart-popup {
